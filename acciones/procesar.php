@@ -80,7 +80,7 @@ if (!in_array($tipoMime, $tiposPermitidos, true) || $informacion["mime"] !== $ti
     exit("Solo se permiten imagenes JPG, PNG y WebP.");
 }
 
-$carpeta = __DIR__ . "/img/uploads/" . $categoria;
+$carpeta = __DIR__ . "/../img/uploads/" . $categoria;
 
 if (!is_dir($carpeta)) {
     if (!mkdir($carpeta, 0755, true) && !is_dir($carpeta)) {
@@ -142,7 +142,7 @@ echo '
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Imagen Registrada</title>
-    <link rel="stylesheet" href="assets/css/estilos.css">
+    <link rel="stylesheet" href="../assets/css/estilos.css">
 </head>
 <body>
 
@@ -156,7 +156,7 @@ echo '
 
 echo "<h2>" . htmlspecialchars($titulo, ENT_QUOTES, "UTF-8") . "</h2>";
 
-echo "<img class='imagen-detalle' src='" . htmlspecialchars($rutaRelativa, ENT_QUOTES, "UTF-8") . "' alt='" . htmlspecialchars($titulo, ENT_QUOTES, "UTF-8") . "'>";
+echo "<img class='imagen-detalle' src='../" . htmlspecialchars($rutaRelativa, ENT_QUOTES, "UTF-8") . "' alt='" . htmlspecialchars($titulo, ENT_QUOTES, "UTF-8") . "'>";
 
 echo "<p>Descripcion: " . htmlspecialchars($descripcion, ENT_QUOTES, "UTF-8") . "</p>";
 

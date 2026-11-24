@@ -77,7 +77,7 @@ try {
     exit("Error al actualizar la imagen.");
 }
 
-header("Location: galeria.php");
+header("Location: ../galeria.php");
 exit;
 
 ?>

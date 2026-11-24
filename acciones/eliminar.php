@@ -61,7 +61,7 @@ try {
     exit("Error al eliminar la imagen.");
 }
 
-header("Location: galeria.php");
+header("Location: ../galeria.php");
 exit;
 
 ?>
