@@ -1,0 +1,12 @@
+# Variables de entorno
+.env
+.env.*
+
+!.env.example
+
+# Ignorar dependencias de Composer
+/vendor/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
