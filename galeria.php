@@ -30,6 +30,7 @@ try {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Galeria de VideoJuegos</title>
     <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
@@ -43,7 +44,7 @@ try {
         <p>Imagenes registradas en la base de datos</p>
 
         <div class="navegacion">
-            <a href="index.php" class="boton">Registrar nueva imagen</a>
+            <a href="registrar_imagen.php" class="boton">Registrar nueva imagen</a>
         </div>
 
         <div class="tarjeta">

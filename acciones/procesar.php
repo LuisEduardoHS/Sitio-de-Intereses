@@ -165,7 +165,7 @@ echo "<p>Categoria: " . htmlspecialchars($categoria, ENT_QUOTES, "UTF-8") . "</p
 echo '</div>
 
     <div class="navegacion">
-        <a href="../index.php" class="boton">Registrar otra imagen</a>
+        <a href="../registrar_imagen.php" class="boton">Registrar otra imagen</a>
         <a href="../galeria.php" class="boton">Ver galeria de imagenes</a>
     </div>
     

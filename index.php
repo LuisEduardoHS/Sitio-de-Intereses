@@ -12,59 +12,78 @@ if (empty($_SESSION["csrf_token"])) {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Laboratorio 11</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitio de Intereses</title>
     <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
+    
     <?php include __DIR__ . "/includes/navbar.php"; ?>
-    <div class="contenedor">
+    
+    <main class="home-main">
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">
+                    Juegos:
+                </span>
 
-        <h1>Galeria de videojuegos</h1>
+                <form class="hero-search" action="catalogo.php" method="GET">
+                    <label for="buscar-juego" class="sr-only">
+                        Buscar un juego
+                    </label>
 
-        <p>Registra una imagen</p>
+                    <input type="text" id="buscar-juego" name="buscar" placeholder="Buscar un juego...">
 
-        <div class="navegacion">
-            <a href="galeria.php" class="boton">Ver galeria de imagenes</a>
-        </div>
+                    <button type="submit">
+                        Buscar
+                    </button>
+                </form>
+            </div>
+        </section> 
 
-        <div class="tarjeta">
-            <h2>Subir una imagen</h2>
-
-            <form action="acciones/procesar.php" method="POST" enctype="multipart/form-data">
-
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, 'UTF-8') ?>">
-            
-                <div class="campo">
-                    <label label for="titulo">Titulo de la imagen</label>
-                    <input type="text" id="titulo" name="titulo" required>
+        <section class="featured-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">Explora</span>
+                    <h2>Juegos destacados</h2>
                 </div>
 
-                <div class="campo">
-                    <label for="descripcion">Descripcion:</label>
-                    <textarea id="descripcion" name="descripcion" required></textarea>
-                </div>
+                <a href="catalogo.php" class="section-link">
+                    Ver catalogo completo
+                </a>
+            </div>
 
-                <div class="campo">
-                    <label for="categoria">Categoria:</label>
-                    <select id="categoria" name="categoria" required>
-                        <option value="">Selecciona una categoria</option>
-                        <option value="accion">Accion</option>
-                        <option value="rpg">RPG</option>
-                        <option value="aventura">Aventura</option>
-                        <option value="estrategia">Estrategia</option>
-                    </select>
-                </div>
+            <div class="games-grid">
+                <article class="game-card">
+                    <div class="game-cover game-cover-purple">
+                        <span>HK</span>
+                    </div>
 
-                <div class="campo">
-                    <label for="imagen">Seleccionar imagen:</label>
-                    <input type="file" id="imagen" name="imagen" accept=".jpg,.jpeg,.png,.webp" required>
-                </div>
+                    <h3>Hollow Knight</h3>
+                    <p>Acción · Aventura</p>
+                </article>
 
-                <button type="submit">Subir imagen</button>
-            </form>
-        </div>
+                <article class="game-card">
+                    <div class="game-cover game-cover-gold">
+                        <span>ER</span>
+                    </div>
 
-    </div>
+                    <h3>Elden Ring</h3>
+                    <p>RPG · Acción</p>
+                </article>
+
+                <article class="game-card">
+                    <div class="game-cover game-cover-green">
+                        <span>SV</span>
+                    </div>
+
+                    <h3>Stardew Valley</h3>
+                    <p>Simulación · RPG</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
 
 </body>
 </html>
