@@ -10,3 +10,7 @@
 # Archivos de sistema
 .DS_Store
 Thumbs.db
+
+# Imagenes
+/assets/img/uploads/*
+!/assets/img/uploads/.gitkeep

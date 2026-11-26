@@ -80,7 +80,7 @@ if (!in_array($tipoMime, $tiposPermitidos, true) || $informacion["mime"] !== $ti
     exit("Solo se permiten imagenes JPG, PNG y WebP.");
 }
 
-$carpeta = __DIR__ . "/../img/uploads/" . $categoria;
+$carpeta = __DIR__ . "/../assets/img/uploads/" . $categoria;
 
 if (!is_dir($carpeta)) {
     if (!mkdir($carpeta, 0755, true) && !is_dir($carpeta)) {
@@ -100,7 +100,7 @@ $nombreUnico = bin2hex(random_bytes(16)) . "." . $extension;
 
 $rutaDestino = $carpeta . "/" . $nombreUnico;
 
-$rutaRelativa = "img/uploads/" . $categoria . "/" . $nombreUnico;
+$rutaRelativa = "assets/img/uploads/" . $categoria . "/" . $nombreUnico;
 
 if (!move_uploaded_file($imagen["tmp_name"], $rutaDestino)) {
     exit("Ocurrio un error al guardar la iamgen.");
@@ -165,8 +165,8 @@ echo "<p>Categoria: " . htmlspecialchars($categoria, ENT_QUOTES, "UTF-8") . "</p
 echo '</div>
 
     <div class="navegacion">
-        <a href="index.php" class="boton">Registrar otra imagen</a>
-        <a href="galeria.php" class="boton">Ver galeria de imagenes</a>
+        <a href="../index.php" class="boton">Registrar otra imagen</a>
+        <a href="../galeria.php" class="boton">Ver galeria de imagenes</a>
     </div>
     
     </div>
