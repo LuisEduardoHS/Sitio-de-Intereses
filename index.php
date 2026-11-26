@@ -16,7 +16,7 @@ if (empty($_SESSION["csrf_token"])) {
     <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
-
+    <?php include __DIR__ . "/includes/navbar.php"; ?>
     <div class="contenedor">
 
         <h1>Galeria de videojuegos</h1>
