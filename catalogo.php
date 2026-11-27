@@ -11,8 +11,9 @@ $busqueda = trim($_GET["buscar"] ?? "");
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catalogo de VideoJuegos</title>
     <link rel="stylesheet" href="assets/css/estilos.css">
+    
 </head>
-
+<script src="assets/js/catalogo.js"></script>
 <body>
 
     <?php require_once __DIR__ . "/includes/navbar.php"; ?>
@@ -22,7 +23,6 @@ $busqueda = trim($_GET["buscar"] ?? "");
         <section class="catalog-toolbar">
 
             <h1>Catálogo de videojuegos</h1>
-            <p class="catalog-demo-note">Selección de muestra</p>
 
             <form
                 action="catalogo.php"
@@ -64,9 +64,12 @@ $busqueda = trim($_GET["buscar"] ?? "");
                 </select>
 
                 <select id="orden-catalogo" aria-label="Ordenar videojuegos">
-                    <option value="popularidad">Más populares</option>
-                    <option value="recientes">Más recientes</option>
-                    <option value="nombre">Nombre A-Z</option>
+                    <option value="-added">Más populares</option>
+                    <option value="-rating">Mejor calificados</option>
+                    <option value="-released">Más recientes</option>
+                    <option value="released">Más antiguos</option>
+                    <option value="name">Nombre A-Z</option>
+                    <option value="-name">Nombre Z-A</option>
                 </select>
 
             </div>
@@ -82,53 +85,13 @@ $busqueda = trim($_GET["buscar"] ?? "");
                 </div>
             </div>
 
-            <div class="catalog-grid">
-
-                <article class="catalog-card">
-                    <div class="catalog-cover game-cover-purple">
-                        <span>HK</span>
-                    </div>
-
-                    <div class="catalog-card-info">
-                        <h3><a href="juego.php">Hollow Knight</a></h3>
-                        <p>Acción · Aventura</p>
-                    </div>
-                </article>
-
-                <article class="catalog-card">
-                    <div class="catalog-cover game-cover-gold">
-                        <span>ER</span>
-                    </div>
-
-                    <div class="catalog-card-info">
-                        <h3>Elden Ring</h3>
-                        <p>RPG · Acción</p>
-                    </div>
-                </article>
-
-                <article class="catalog-card">
-                    <div class="catalog-cover game-cover-green">
-                        <span>SV</span>
-                    </div>
-
-                    <div class="catalog-card-info">
-                        <h3>Stardew Valley</h3>
-                        <p>Simulación · RPG</p>
-                    </div>
-                </article>
-
-                <article class="catalog-card">
-                    <div class="catalog-cover game-cover-purple">
-                        <span>CP</span>
-                    </div>
-
-                    <div class="catalog-card-info">
-                        <h3>Cyberpunk 2077</h3>
-                        <p>RPG · Acción</p>
-                    </div>
-                </article>
+            <div class="catalog-grid" id="catalog-grid">
 
             </div>
+
+            <p class="catalog-message" id="catalog-message" role="status" aria-live="polite">
+                Cargando videojuegos...
+            </p>
 
             <nav class="catalog-pagination" aria-label="Paginación de muestra">
                 <span class="sr-only">Páginas de muestra</span>
